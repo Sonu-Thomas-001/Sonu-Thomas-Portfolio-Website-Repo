@@ -58,7 +58,7 @@ const PROOF_METRICS = [
   },
   {
     index: "04",
-    value: "9k+",
+    value: "10.5k+",
     badge: "LinkedIn",
     label: "Industry Audience",
     sublabel: "Followers & Thought Leadership",

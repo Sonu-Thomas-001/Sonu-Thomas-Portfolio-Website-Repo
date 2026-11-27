@@ -23,7 +23,7 @@ Sonu Thomas bridges the gap between deep computational theory and practical soft
 
 ## Academic Background & Theoretical Foundations
 
-### Indian Institute of Technology (IIT) Guwahati (2024 – 2028)
+### Indian Institute of Technology (IIT) Guwahati (Sep 2024 – Aug 2028)
 - **Degree**: Bachelor of Science (Honors) in Data Science & Artificial Intelligence
 - **Core Curriculum**: Advanced Mathematics, Probability & Statistics, Linear Algebra, Machine Learning, Deep Neural Networks, Algorithms & Data Structures, and Computational Theory.
 - **Academic Impact**: Anchors practical engineering in mathematical rigor and scientific scrutiny.
@@ -31,6 +31,14 @@ Sonu Thomas bridges the gap between deep computational theory and practical soft
 ---
 
 ## Professional Track Record & Industry Experience
+
+### AI Engineer — HCLTech (Aug 2025 – Present)
+- Designing, developing, and deploying machine learning, deep learning, and generative AI solutions for enterprise business challenges.
+- Building AI-powered assistants, chatbots, Retrieval-Augmented Generation (RAG) systems, and agentic AI workflows using Python, LangChain, OpenAI, TensorFlow, PyTorch, and Cloud AI services.
+- Performing data preprocessing, feature engineering, model training, evaluation, MLOps monitoring, and API integrations.
+
+### Supercharged Ambassador — HCLTech (Feb 2026 – Present)
+- Selected member of the Supercharged Ambassadors Club at HCLTech, representing company culture, values, and employer branding across internal and external initiatives.
 
 ### Software Engineer — HCLTech (Jun 2024 – Present)
 - Engineering enterprise backend systems using Java, Unix, and SQL, focusing on operational stability and compliance.

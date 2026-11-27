@@ -16,8 +16,8 @@ import {
 
 export const PERSONAL_DETAILS = {
   name: "Sonu Thomas",
-  role: "AI Engineer | Production Change Manager",
-  tagline: "AI Engineer | Building Scalable Intelligent Systems",
+  role: "AI Engineer | AI Solutions Architect | Full-Stack Developer",
+  tagline: "AI Engineer @ HCLTech | B.Sc. (Hons) Data Science & AI @ IIT Guwahati",
   location: "Kannur, Kerala, India",
   email: "sonuthomas.ai@gmail.com",
   secondaryEmail: "sonuthomas.dev@gmail.com",
@@ -26,8 +26,8 @@ export const PERSONAL_DETAILS = {
     dev: "sonuthomas.dev@gmail.com"
   },
   phone: "+91 8921 526656",
-  about: "I am an AI Engineer with over 3+ years of hands-on experience in software development, web technologies, and building production-ready digital systems, combined with a strong and growing focus on Artificial Intelligence, intelligent automation, and applied AI engineering.",
-  expandedAbout: "My technology journey began early through independent software engineering and evolved through 3+ years of freelance development. Today, at HCLTech, I focus on AI engineering—treating intelligent automation not just as experimentation, but as a disciplined engineering practice emphasizing system design, scalability, and business impact.",
+  about: "I am an AI Engineer with over 2+ years of hands-on experience in software development, web technologies, and building production-ready digital systems, combined with a strong and growing focus on Artificial Intelligence, intelligent automation, and applied AI engineering.",
+  expandedAbout: "My technology journey began early during my Plus Two Computer Science education as a Junior Web Developer at Xbean International and evolved through 3+ years of freelance development. Today, at HCLTech, I focus on AI engineering—treating intelligent automation not just as experimentation, but as a disciplined engineering practice emphasizing system design, scalability, observability, and business impact.",
   resumeLink: "https://cdn.jsdelivr.net/gh/Sonu-Thomas-001/image-host/Sonu-Thomas-Portfolio-Website-Repo/Resume.pdf",
   social: {
     linkedin: "https://www.linkedin.com/in/sonuthomasai/",
@@ -48,7 +48,7 @@ export const ABOUT_STORY = [
   {
     id: "02",
     title: "Initialization Sequence",
-    content: "My technology journey began early during my Plus Two Computer Science education, diving deep into software development, web engineering, and foundational algorithms. This early start allowed me to build real-world digital solutions, understand end-to-end development lifecycles, and develop a strong problem-solving mindset that continues to shape my approach to engineering.",
+    content: "My technology journey began early during my Plus Two Computer Science education, where I worked as a Junior Web Developer at Xbean International. This early exposure allowed me to work on real client projects, understand end-to-end development lifecycles, and develop a strong problem-solving mindset that continues to shape my approach to engineering.",
     highlight: "Early Start"
   },
   {
@@ -72,6 +72,31 @@ export const ABOUT_STORY = [
 ];
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
+  {
+    id: "ai-engineer",
+    role: "AI Engineer",
+    company: "HCLTech",
+    period: "Aug 2025 – Present",
+    description: [
+      "Designing, developing, and deploying machine learning, deep learning, and generative AI solutions to solve real-world business challenges.",
+      "Building AI-powered assistants, chatbots, Retrieval-Augmented Generation (RAG) systems, and agentic AI workflows.",
+      "Performing data preprocessing, feature engineering, model training, evaluation, optimization, and continuous reliability monitoring.",
+      "Integrating scalable Python and cloud-based AI services with enterprise applications and APIs alongside cross-functional teams."
+    ],
+    tech: ["Python", "LLMs", "RAG", "Agentic AI", "LangChain", "OpenAI", "TensorFlow", "PyTorch", "MLOps", "Cloud AI"]
+  },
+  {
+    id: "hcl-ambassador",
+    role: "Supercharged Ambassador",
+    company: "HCLTech",
+    period: "Feb 2026 – Present",
+    description: [
+      "Selected as a member of the Supercharged Ambassadors Club at HCLTech, representing the organization’s culture, values, and employee brand.",
+      "Contributing to internal and external engagement initiatives, supporting talent attraction, and promoting conversations around innovation and career growth.",
+      "Participating in ambassador-led programs, onboarding sessions, virtual events, and community-driven initiatives to enhance employer branding."
+    ],
+    tech: ["Employer Branding", "Leadership", "Community Engagement", "Technical Advocacy"]
+  },
   {
     id: "hcl-eng",
     role: "Software Engineer",
@@ -194,9 +219,9 @@ export const SKILLS_DATA: SkillCategory[] = [
 
 export const LANGUAGES = [
   "English (Full Professional)",
-  "Malayalam (Native)",
-  "Tamil (Professional)",
-  "Hindi (Limited)"
+  "Malayalam (Native or Bilingual)",
+  "Tamil (Professional Working)",
+  "Hindi (Limited Working)"
 ];
 
 export const PROJECTS_DATA: ProjectItem[] = [
@@ -754,21 +779,21 @@ Create Ticket → Final Response
 
 export const EDUCATION_DATA: EducationItem[] = [
   {
-    institution: "IIT Guwahati",
+    institution: "Indian Institute of Technology, Guwahati",
     degree: "BSc (Hons) Data Science & Artificial Intelligence",
-    period: "2024 – 2028",
-    details: "Focusing on advanced mathematics, machine learning, and data structures."
+    period: "Sep 2024 – Aug 2028",
+    details: "Focusing on advanced mathematics, machine learning, artificial intelligence, and data structures."
   },
   {
-    institution: "St. Joseph's HSS (Plus Two)",
-    degree: "Higher Secondary (Computer Science)",
-    period: "Completed",
+    institution: "St. Joseph's HSS Vayattuparamba",
+    degree: "Higher Secondary / Plus Two (Computer Science)",
+    period: "Jun 2021 – Mar 2023",
     details: "Laid the foundation for programming, algorithmic thinking, and web technologies."
   },
   {
-    institution: "St. Joseph's HSS (SSLC)",
-    degree: "Secondary School Leaving Certificate (10th)",
-    period: "Completed",
+    institution: "St. Joseph's HSS Vayattuparamba",
+    degree: "Secondary School Leaving Certificate (10th, SSLC)",
+    period: "Jun 2018 – Mar 2021",
     details: "Foundational coursework in science, mathematics, and computing fundamentals."
   }
 ];
@@ -977,7 +1002,7 @@ export const AWARDS_DATA: AwardItem[] = [
     id: "hcl-supercharged",
     title: "HCLTech Supercharged™ Ambassador",
     issuer: "HCLTech Global",
-    date: "2024 – Present",
+    date: "Feb 2026 – Present",
     category: "Enterprise Leadership",
     badge: "Official Ambassadorship",
     featured: true,
