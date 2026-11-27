@@ -205,6 +205,7 @@ export const Hero: React.FC = () => {
                 transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                 className="font-display font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] xl:text-[5.25rem] tracking-tight text-[#1A1614] dark:text-[#FDFBF7] leading-[1.05]"
               >
+                <span className="sr-only">Sonu Thomas — AI Engineer: </span>
                 <span>I build </span>
                 <span className="inline-block relative">
                   <AnimatePresence mode="wait" initial={false}>

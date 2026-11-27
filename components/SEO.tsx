@@ -38,9 +38,12 @@ export const SEO: React.FC<SEOProps> = ({ title, description, url, image }) => {
         "@type": "Person",
         "@id": "https://www.sonuthomas.me/#person",
         "name": "Sonu Thomas",
+        "alternateName": ["Sonu Thomas AI", "sonuthomasai", "Sonu-Thomas-001"],
         "url": "https://www.sonuthomas.me/",
         "image": personImage,
+        "email": "mailto:sonuthomas.ai@gmail.com",
         "jobTitle": "AI Engineer",
+        "description": "AI Engineer at HCLTech and B.Sc. (Hons) Data Science & AI scholar at IIT Guwahati building scalable intelligent systems, multi-agent AI, RAG pipelines, and full-stack software.",
         "worksFor": {
           "@type": "Organization",
           "name": "HCLTech",
@@ -57,6 +60,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description, url, image }) => {
           "addressRegion": "Kerala",
           "addressCountry": "India"
         },
+        "knowsLanguage": ["English", "Malayalam", "Tamil", "Hindi"],
         "sameAs": [
           PERSONAL_DETAILS.social.linkedin,
           PERSONAL_DETAILS.social.github,
@@ -65,15 +69,23 @@ export const SEO: React.FC<SEOProps> = ({ title, description, url, image }) => {
         ],
         "knowsAbout": [
           "Artificial Intelligence",
+          "AI Engineering",
+          "AI Solutions Architecture",
           "Generative AI",
           "Large Language Models",
-          "AI Agents",
+          "Agentic AI",
           "Retrieval-Augmented Generation",
+          "Machine Learning",
+          "Deep Learning",
+          "LangGraph",
+          "LangChain",
+          "MLOps",
           "Full Stack Development",
           "Python",
           "Java",
           "TypeScript",
-          "React"
+          "React",
+          "Enterprise Backend Architecture"
         ]
       }
     ]
@@ -84,6 +96,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description, url, image }) => {
       <title>{title}</title>
       <meta name="title" content={title} />
       <meta name="description" content={description} />
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
       <meta name="theme-color" content="#FAFBFD" />
       <link rel="canonical" href={canonicalUrl} />
       

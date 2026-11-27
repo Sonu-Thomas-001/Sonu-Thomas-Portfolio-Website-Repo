@@ -20,12 +20,12 @@ const DOMAIN = 'https://www.sonuthomas.me';
 const routes = [
   {
     path: '/',
-    title: 'Sonu Thomas — AI Engineer & Intelligent Systems',
-    description: 'Personal portfolio of Sonu Thomas, an AI Engineer crafting intelligent systems, LLM solutions, and full-stack software with editorial precision.',
-    h1: 'Sonu Thomas',
-    subtitle: 'AI Engineer & Intelligent Systems',
+    title: 'Sonu Thomas — AI Engineer @ HCLTech | Agentic AI, LLMs & Full-Stack Systems',
+    description: 'Sonu Thomas is an AI Engineer at HCLTech and B.Sc. (Hons) Data Science & AI scholar at IIT Guwahati, building production multi-agent AI systems, RAG pipelines, LLM applications, and scalable full-stack architectures.',
+    h1: 'Sonu Thomas — AI Engineer',
+    subtitle: 'AI Engineer @ HCLTech | B.Sc. (Hons) Data Science & AI @ IIT Guwahati',
     content: `
-      <p>Sonu Thomas is an AI Engineer at HCLTech and a Data Science &amp; Artificial Intelligence scholar at IIT Guwahati (BSc Hons). Specializing in production-grade intelligent systems, Generative AI applications, agentic workflows, and scalable full-stack web platforms.</p>
+      <p>Sonu Thomas is an AI Engineer at HCLTech (Aug 2025 – Present), Supercharged Ambassador (Feb 2026 – Present), and a B.Sc. (Hons) Data Science &amp; Artificial Intelligence scholar at IIT Guwahati (Sep 2024 – Aug 2028). Specializing in production-grade intelligent systems, Generative AI applications, agentic AI workflows, RAG pipelines, and scalable full-stack web platforms.</p>
       <h2>Core Engineering Competencies</h2>
       <ul>
         <li><strong>AI &amp; Generative Systems:</strong> LLM Agents, RAG Pipelines, Prompt Engineering, Gemini API, OpenAI APIs, Stable Diffusion, ControlNet, NLP.</li>
@@ -304,13 +304,16 @@ function generateHtmlForRoute(route) {
         "@type": "Person",
         "@id": `${DOMAIN}/#person`,
         "name": "Sonu Thomas",
+        "alternateName": ["Sonu Thomas AI", "sonuthomasai", "Sonu-Thomas-001"],
         "url": `${DOMAIN}/`,
         "image": "https://www.sonuthomas.me/images/Professional%20Pic%20Square.jpg",
+        "email": "mailto:sonuthomas.ai@gmail.com",
         "jobTitle": "AI Engineer",
-        "description": "AI Engineer at HCLTech and Data Science & AI scholar at IIT Guwahati building scalable intelligent systems, LLM solutions, and modern software.",
+        "description": "AI Engineer at HCLTech and B.Sc. (Hons) Data Science & AI scholar at IIT Guwahati building scalable intelligent systems, multi-agent AI, RAG pipelines, and full-stack software.",
         "worksFor": { "@type": "Organization", "name": "HCLTech", "url": "https://www.hcltech.com/" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "IIT Guwahati", "url": "https://www.iitg.ac.in/" },
         "address": { "@type": "PostalAddress", "addressLocality": "Kannur", "addressRegion": "Kerala", "addressCountry": "India" },
+        "knowsLanguage": ["English", "Malayalam", "Tamil", "Hindi"],
         "sameAs": [
           "https://www.linkedin.com/in/sonuthomasai/",
           "https://github.com/Sonu-Thomas-001",
@@ -318,9 +321,10 @@ function generateHtmlForRoute(route) {
           `${DOMAIN}/`
         ],
         "knowsAbout": [
-          "Artificial Intelligence", "Generative AI", "Large Language Models", "Agentic AI",
-          "Retrieval-Augmented Generation", "Full Stack Development", "Python", "Java", "TypeScript",
-          "React", "Enterprise Backend Architecture"
+          "Artificial Intelligence", "AI Engineering", "AI Solutions Architecture", "Generative AI",
+          "Large Language Models", "Agentic AI", "Retrieval-Augmented Generation", "Machine Learning",
+          "Deep Learning", "LangGraph", "LangChain", "MLOps", "Full Stack Development",
+          "Python", "Java", "TypeScript", "React", "Enterprise Backend Architecture"
         ]
       }
     ]

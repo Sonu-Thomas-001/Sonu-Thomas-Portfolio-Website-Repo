@@ -13,8 +13,8 @@ export const Home: React.FC = () => {
   return (
     <div className="bg-page">
       <SEO 
-        title="Sonu Thomas | AI Engineer | Intelligent Systems & Web Apps"
-        description="Sonu Thomas is an AI Engineer at HCLTech specializing in AI agents, enterprise systems, full-stack web engineering, and machine learning."
+        title="Sonu Thomas — AI Engineer @ HCLTech | Agentic AI, LLMs & Full-Stack Systems"
+        description="Sonu Thomas is an AI Engineer at HCLTech and B.Sc. (Hons) Data Science & AI scholar at IIT Guwahati, building production multi-agent AI systems, RAG pipelines, LLM applications, and scalable full-stack architectures."
         url="/"
       />
       <Hero />
