@@ -155,7 +155,8 @@ const getGoogleApiKey = (): string => {
   return (
     (import.meta as any).env?.VITE_GEMINI_API_KEY ||
     (import.meta as any).env?.VITE_GOOGLE_API_KEY ||
-    (typeof process !== 'undefined' ? (process.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY) : '') ||
+    process.env.VITE_GEMINI_API_KEY ||
+    process.env.GEMINI_API_KEY ||
     ''
   ).trim();
 };
