@@ -35,15 +35,34 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const progress = useMotionValue(0);
 
   useEffect(() => {
-    // Initialize Lenis for luxurious smooth scrolling throughout all pages
-    // syncTouch: false ensures touch devices retain native 60/120fps hardware momentum scrolling
-    // smoothWheel interpolates mouse wheel and trackpad scroll smoothly on desktop/laptops
+    const isTouchDevice =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: coarse)').matches;
+
+    // On touch / mobile devices, let native compositor-thread momentum scrolling run
+    // without a continuous 60fps Lenis RAF loop or body ResizeObserver.
+    const handleNativeScroll = () => {
+      if (lenisRef.current?.isStopped) return;
+      const currentY = window.scrollY;
+      scroll.set(currentY);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progress.set(Math.min(1, Math.max(0, currentY / maxScroll)));
+    };
+    window.addEventListener('scroll', handleNativeScroll, { passive: true });
+
+    if (isTouchDevice || reduced) {
+      return () => {
+        window.removeEventListener('scroll', handleNativeScroll);
+      };
+    }
+
+    // Initialize Lenis for luxurious smooth scrolling on desktop/laptops
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
-      smoothWheel: !reduced,
+      smoothWheel: true,
       syncTouch: false,
       touchMultiplier: 1.5,
       wheelMultiplier: 1,
@@ -58,16 +77,6 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       velocity.set(instance.velocity);
       progress.set(instance.progress);
     });
-
-    // Touch momentum sync: update motion values during native touch momentum
-    const handleNativeScroll = () => {
-      if (lenis.isStopped) return;
-      const currentY = window.scrollY;
-      scroll.set(currentY);
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progress.set(Math.min(1, Math.max(0, currentY / maxScroll)));
-    };
-    window.addEventListener('scroll', handleNativeScroll, { passive: true });
 
     // Performance-timed RAF loop
     let rafId: number;

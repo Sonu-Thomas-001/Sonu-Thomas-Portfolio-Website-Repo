@@ -7,5 +7,9 @@ export const useParallax = <T extends number | string>(
   restValue: T = output[1]
 ): MotionValue<T> => {
   const reduced = useReducedMotion();
-  return useTransform(progress, input, reduced ? [restValue, restValue] : output);
+  const isSmallOrTouch =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  const disableMotion = Boolean(reduced) || isSmallOrTouch;
+  return useTransform(progress, input, disableMotion ? [restValue, restValue] : output);
 };

@@ -141,10 +141,21 @@ html.lenis body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Disable expensive SVG noise filter on mobile devices to prevent GPU rasterization stalls during touch scrolling */
+/* Disable expensive SVG noise filter, heavy backdrop-blurs, and excessive GPU layers on mobile/low-spec phones */
 @media (max-width: 768px), (pointer: coarse) {
+  html {
+    scroll-behavior: smooth;
+  }
   .grain-overlay {
     display: none !important;
+  }
+  .editorial-card,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 
