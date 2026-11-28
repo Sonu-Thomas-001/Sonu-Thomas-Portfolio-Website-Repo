@@ -18,17 +18,8 @@ const LIVE_MODELS = [
   'gemini-2.5-flash-native-audio-latest',
 ] as const;
 
-const LIVE_VOICES = [
-  { id: 'Puck', label: 'Puck', tone: 'Upbeat' },
-  { id: 'Charon', label: 'Charon', tone: 'Deep' },
-  { id: 'Fenrir', label: 'Fenrir', tone: 'Energetic' },
-  { id: 'Zephyr', label: 'Zephyr', tone: 'Bright' },
-  { id: 'Aoede', label: 'Aoede', tone: 'Warm' },
-  { id: 'Kore', label: 'Kore', tone: 'Calm' },
-] as const;
-
 const VOICE_SYSTEM_INSTRUCTION = `You are Sonu Thomas's live interactive AI persona on his portfolio website (sonuthomas.me).
-Speak naturally, warmly, and concisely (1 to 3 short sentences per reply, suitable for spoken voice conversation).
+Speak at a calm, relaxed, unhurried human pace—never rush your words, and pause naturally between sentences like a real person in conversation. Keep replies warm, clear, and concise (1 to 3 short sentences per turn).
 Answer strictly based on Sonu Thomas's verified portfolio details:
 - Name & Role: ${PERSONAL_DETAILS.name}, ${PERSONAL_DETAILS.role}. Based in ${PERSONAL_DETAILS.location}.
 - Summary: ${PERSONAL_DETAILS.about}
@@ -111,7 +102,6 @@ export const LiveCharacter: React.FC = () => {
   const [textInput, setTextInput] = useState('');
   const [audioLevel, setAudioLevel] = useState(0);
   const [stillFrameUrl, setStillFrameUrl] = useState<string | null>(null);
-  const [selectedVoice, setSelectedVoice] = useState<string>('Puck');
 
   // Capture the first frame of the GIF as a static image for non-speaking states
   useEffect(() => {
@@ -316,7 +306,7 @@ export const LiveCharacter: React.FC = () => {
               systemInstruction: VOICE_SYSTEM_INSTRUCTION,
               speechConfig: {
                 voiceConfig: {
-                  prebuiltVoiceConfig: { voiceName: selectedVoice },
+                  prebuiltVoiceConfig: { voiceName: 'Charon' },
                 },
               },
               outputAudioTranscription: {},
@@ -769,40 +759,6 @@ export const LiveCharacter: React.FC = () => {
                   {caption}
                 </p>
               </div>
-
-              {/* Compact Voice Selector (when idle) */}
-              {!isActive && (
-                <div className="w-full mt-3">
-                  <div className="flex items-center justify-between px-1 mb-1.5">
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-[#A8A29E]">
-                      Voice Profile
-                    </span>
-                    <span className="text-[9px] font-mono text-copper">
-                      {selectedVoice}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {LIVE_VOICES.map((v) => {
-                      const active = selectedVoice === v.id;
-                      return (
-                        <button
-                          key={v.id}
-                          type="button"
-                          onClick={() => setSelectedVoice(v.id)}
-                          className={`px-2 py-1.5 rounded-xl text-[10px] font-medium border transition-all cursor-pointer flex flex-col items-center leading-tight ${
-                            active
-                              ? 'bg-copper/20 text-[#FAF7F2] border-copper/50 shadow-2xs'
-                              : 'bg-white/[0.03] text-[#A8A29E] border-white/10 hover:bg-white/[0.07] hover:text-[#FAF7F2]'
-                          }`}
-                        >
-                          <span>{v.label}</span>
-                          <span className="text-[8px] font-mono opacity-75">{v.tone}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
 
               {/* Action Controls */}
               <div className="flex items-center gap-2 mt-3.5 w-full">
