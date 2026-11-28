@@ -7,6 +7,7 @@ import { LenisProvider, useLenisScroll } from './hooks/useLenisScroll';
 import { NavBar } from './components/NavBar';
 import { Footer } from './components/Footer';
 import { AIAssistant } from './components/AIAssistant';
+import { LiveCharacter } from './components/LiveCharacter';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Preloader } from './components/Preloader';
 import { PageTransition } from './components/PageTransition';
@@ -267,6 +268,7 @@ const AppContent: React.FC = () => {
           </main>
           <ScrollToTop />
           <AIAssistant />
+          <LiveCharacter />
           <Footer />
         </>
       )}
