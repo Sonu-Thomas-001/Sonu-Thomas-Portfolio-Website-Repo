@@ -17,6 +17,7 @@ import {
   Zap
 } from 'lucide-react';
 import Markdown from 'react-markdown';
+import { GoogleGenAI } from '@google/genai';
 import { 
   PERSONAL_DETAILS, 
   ABOUT_STORY,
@@ -135,10 +136,26 @@ const SUGGESTED_PROMPTS = [
   { label: 'Contact', query: "How can I get in touch with Sonu Thomas?" },
 ];
 
-const getOpenRouterApiKey = (): string => {
+const GOOGLE_AI_MODELS = [
+  'gemini-4-hydrogen',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3-flash-preview',
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemma-4-26b-a4b-it',
+  'gemma-4-31b-it',
+  'gemma-3-27b-it',
+  'gemma-3-12b-it',
+  'gemma-3-4b-it',
+] as const;
+
+const getGoogleApiKey = (): string => {
   return (
-    (import.meta as any).env?.VITE_OPENROUTER_API_KEY ||
-    (typeof process !== 'undefined' ? (process.env.VITE_OPENROUTER_API_KEY || process.env.OPENROUTER_API_KEY) : '') ||
+    (import.meta as any).env?.VITE_GEMINI_API_KEY ||
+    (import.meta as any).env?.VITE_GOOGLE_API_KEY ||
+    (typeof process !== 'undefined' ? (process.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY) : '') ||
     ''
   ).trim();
 };
@@ -284,7 +301,7 @@ export const AIAssistant: React.FC = () => {
     const textToSend = (customText || input).trim();
     if (!textToSend || isTyping) return;
 
-    const apiKey = getOpenRouterApiKey();
+    const apiKey = getGoogleApiKey();
     const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const userMsg: Message = { 
       id: Date.now().toString(), 
@@ -303,7 +320,7 @@ export const AIAssistant: React.FC = () => {
         {
           id: (Date.now() + 1).toString(),
           role: 'model',
-          text: "OpenRouter API Key is not configured. Please ensure `VITE_OPENROUTER_API_KEY` is set in your `.env` file.",
+          text: "Google AI API Key is not configured. Please ensure `VITE_GEMINI_API_KEY` (or `GEMINI_API_KEY`) is set in your `.env` file.",
           isError: true,
           timestamp: currentTime
         }
@@ -318,8 +335,8 @@ export const AIAssistant: React.FC = () => {
         .filter(m => m.id !== 'init' && !m.isError)
         .slice(-6)
         .map(m => ({
-          role: m.role === 'model' ? ('assistant' as const) : ('user' as const),
-          content: m.text
+          role: m.role === 'model' ? ('model' as const) : ('user' as const),
+          parts: [{ text: m.text }]
         }));
 
       // Gather live website state if enabled
@@ -338,35 +355,61 @@ If the user asks questions referring to "this page", "here", or what they are vi
         }
       }
 
-      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": typeof window !== 'undefined' ? window.location.origin : "https://sonuthomas.dev",
-          "X-Title": "Sonu Thomas Portfolio",
-        },
-        body: JSON.stringify({
-          model: "openrouter/free",
-          messages: [
-            { role: "system", content: promptSystemInstruction },
-            ...history,
-            { role: "user", content: userMsg.text }
-          ],
-          temperature: 0.3,
-          max_tokens: 800,
-          include_reasoning: false
-        })
-      });
+      const geminiContents = [
+        ...history,
+        {
+          role: 'user' as const,
+          parts: [{ text: userMsg.text }]
+        }
+      ];
 
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        const errMessage = errorData?.error?.message || `API request failed with status ${res.status}`;
-        throw new Error(errMessage);
+      // Gemma 3 models do not support the separate `systemInstruction` field in the Gemini API,
+      // so we prime the conversation with an initial user/model instruction turn for them.
+      const gemma3Contents = [
+        {
+          role: 'user' as const,
+          parts: [{
+            text: `Follow these system instructions strictly for the entire conversation:\n\n${promptSystemInstruction}`
+          }]
+        },
+        {
+          role: 'model' as const,
+          parts: [{
+            text: "Understood. I am Qubi, Sonu Thomas's dedicated portfolio assistant, and I will respond concisely and strictly based on the provided portfolio context."
+          }]
+        },
+        ...geminiContents
+      ];
+
+      const ai = new GoogleGenAI({ apiKey });
+      let rawText = '';
+      let lastError: unknown = null;
+
+      for (const model of GOOGLE_AI_MODELS) {
+        try {
+          const isGemma3 = model.startsWith('gemma-3');
+          const response = await ai.models.generateContent({
+            model,
+            contents: isGemma3 ? gemma3Contents : geminiContents,
+            config: {
+              ...(isGemma3 ? {} : { systemInstruction: promptSystemInstruction }),
+              temperature: 0.3,
+              maxOutputTokens: 2048,
+            }
+          });
+          if (response?.text?.trim()) {
+            rawText = response.text;
+            break;
+          }
+        } catch (err) {
+          lastError = err;
+        }
       }
 
-      const data = await res.json();
-      let rawText = data?.choices?.[0]?.message?.content || "I've processed your question!";
+      if (!rawText) {
+        if (lastError) throw lastError;
+        rawText = "I've processed your question!";
+      }
 
       // 1. Strip <think>...</think> reasoning blocks from models like DeepSeek / Qwen
       rawText = rawText.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
@@ -419,8 +462,8 @@ If the user asks questions referring to "this page", "here", or what they are vi
     } catch (error: any) {
       console.error("Chat error:", error);
       let errorMessage = "I'm having trouble connecting right now. Please try again.";
-      if (error?.message?.includes("429") || error?.message?.toLowerCase()?.includes("rate limit")) {
-        errorMessage = "Free router rate limit reached. Please wait a few seconds and try again!";
+      if (error?.message?.includes("429") || error?.message?.toLowerCase()?.includes("rate limit") || error?.message?.toLowerCase()?.includes("quota")) {
+        errorMessage = "Google AI rate limit reached. Please wait a few seconds and try again!";
       } else if (error?.message) {
         errorMessage = error.message;
       }
