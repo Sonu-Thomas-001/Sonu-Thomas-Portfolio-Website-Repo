@@ -18,6 +18,15 @@ const LIVE_MODELS = [
   'gemini-2.5-flash-native-audio-latest',
 ] as const;
 
+const LIVE_VOICES = [
+  { id: 'Puck', label: 'Puck', tone: 'Upbeat' },
+  { id: 'Charon', label: 'Charon', tone: 'Deep' },
+  { id: 'Fenrir', label: 'Fenrir', tone: 'Energetic' },
+  { id: 'Zephyr', label: 'Zephyr', tone: 'Bright' },
+  { id: 'Aoede', label: 'Aoede', tone: 'Warm' },
+  { id: 'Kore', label: 'Kore', tone: 'Calm' },
+] as const;
+
 const VOICE_SYSTEM_INSTRUCTION = `You are Sonu Thomas's live interactive AI persona on his portfolio website (sonuthomas.me).
 Speak naturally, warmly, and concisely (1 to 3 short sentences per reply, suitable for spoken voice conversation).
 Answer strictly based on Sonu Thomas's verified portfolio details:
@@ -98,10 +107,11 @@ export const LiveCharacter: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<LiveStatus>('idle');
   const [isMuted, setIsMuted] = useState(false);
-  const [caption, setCaption] = useState<string>('Tap Start Call to talk live with my AI persona.');
+  const [caption, setCaption] = useState<string>('Tap Start Live Voice to talk with my AI persona.');
   const [textInput, setTextInput] = useState('');
   const [audioLevel, setAudioLevel] = useState(0);
   const [stillFrameUrl, setStillFrameUrl] = useState<string | null>(null);
+  const [selectedVoice, setSelectedVoice] = useState<string>('Puck');
 
   // Capture the first frame of the GIF as a static image for non-speaking states
   useEffect(() => {
@@ -306,7 +316,7 @@ export const LiveCharacter: React.FC = () => {
               systemInstruction: VOICE_SYSTEM_INSTRUCTION,
               speechConfig: {
                 voiceConfig: {
-                  prebuiltVoiceConfig: { voiceName: 'Puck' },
+                  prebuiltVoiceConfig: { voiceName: selectedVoice },
                 },
               },
               outputAudioTranscription: {},
@@ -469,7 +479,7 @@ export const LiveCharacter: React.FC = () => {
     status === 'speaking'
       ? '/Animated%20Charater%20Me.gif'
       : stillFrameUrl || '/Animated%20Charater%20Me.gif';
-  const eqBars = [0.45, 0.75, 1.0, 0.65, 0.9, 0.55, 0.85, 1.0, 0.7, 0.5, 0.8, 0.45];
+  const eqBars = [0.28, 0.45, 0.65, 0.85, 1.0, 0.9, 0.72, 0.72, 0.9, 1.0, 0.85, 0.65, 0.45, 0.28];
 
   return (
     <>
@@ -504,10 +514,25 @@ export const LiveCharacter: React.FC = () => {
             Talk Live
           </span>
           <span className="text-[9px] font-mono text-[#8E8780] mt-0.5">
-            {isActive ? 'Voice Active' : 'AI Voice'}
+            {status === 'speaking' ? 'Speaking...' : isActive ? 'Voice Active' : 'AI Voice'}
           </span>
         </div>
-        <Volume2 className="hidden sm:block w-3.5 h-3.5 text-copper/80 group-hover:text-copper transition-colors" />
+        {isActive ? (
+          <div className="hidden sm:flex items-center gap-0.5 h-3.5" aria-hidden="true">
+            {[0.5, 1, 0.7, 0.9].map((w, i) => (
+              <motion.span
+                key={i}
+                animate={{ height: [3, 12 * w, 4] }}
+                transition={{ duration: 0.65, repeat: Infinity, delay: i * 0.12, ease: 'easeInOut' }}
+                className={`w-[2px] rounded-full ${
+                  status === 'speaking' ? 'bg-copper' : 'bg-emerald-400'
+                }`}
+              />
+            ))}
+          </div>
+        ) : (
+          <Volume2 className="hidden sm:block w-3.5 h-3.5 text-copper/80 group-hover:text-copper transition-colors" />
+        )}
       </motion.button>
 
       {/* Studio-Grade Compact Live Character Card */}
@@ -518,7 +543,7 @@ export const LiveCharacter: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[998] w-[296px] sm:w-[316px] bg-gradient-to-b from-[#181512]/95 to-[#100E0C]/98 backdrop-blur-2xl border border-white/12 rounded-[28px] shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85)] overflow-hidden text-[#EDE5DC] ring-1 ring-white/10"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[998] w-[296px] sm:w-[316px] bg-[#141210]/[0.97] backdrop-blur-2xl border border-white/10 rounded-[28px] shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85)] overflow-hidden text-[#FAF7F2] ring-1 ring-white/10"
           >
             {/* Ambient Stage Glows */}
             <div
@@ -532,9 +557,9 @@ export const LiveCharacter: React.FC = () => {
             />
 
             {/* Header */}
-            <div className="relative z-10 px-4 py-3 border-b border-white/[0.06] bg-white/[0.02] flex items-center justify-between">
+            <div className="relative z-10 px-4 py-3 border-b border-white/10 bg-[#1B1815]/90 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-copper/15 border border-copper/30 flex items-center justify-center text-copper">
+                <div className="w-6 h-6 rounded-lg bg-copper/20 border border-copper/40 flex items-center justify-center text-copper">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
                 <div>
@@ -542,7 +567,7 @@ export const LiveCharacter: React.FC = () => {
                     <span className="font-display font-bold text-xs text-[#FAF7F2] tracking-tight">
                       Sonu Live
                     </span>
-                    <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-white/[0.05] text-[#A8A29E] border border-white/10">
+                    <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-white/10 text-[#E5E0DA] border border-white/15">
                       Gemini
                     </span>
                   </div>
@@ -553,14 +578,14 @@ export const LiveCharacter: React.FC = () => {
                 <span
                   className={`text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border flex items-center gap-1 ${
                     status === 'speaking'
-                      ? 'bg-copper/15 text-copper border-copper/35'
+                      ? 'bg-copper/20 text-[#F3B99D] border-copper/40'
                       : status === 'listening'
-                      ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35'
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                       : status === 'connecting'
-                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/35'
+                      ? 'bg-amber-500/20 text-amber-200 border-amber-500/40'
                       : status === 'error'
-                      ? 'bg-red-500/15 text-red-400 border-red-500/35'
-                      : 'bg-white/5 text-[#8E8780] border-white/10'
+                      ? 'bg-red-500/20 text-red-300 border-red-500/40'
+                      : 'bg-white/10 text-[#D6D3D1] border-white/15'
                   }`}
                 >
                   <span
@@ -573,7 +598,7 @@ export const LiveCharacter: React.FC = () => {
                         ? 'bg-amber-300 animate-pulse'
                         : status === 'error'
                         ? 'bg-red-400'
-                        : 'bg-[#78716C]'
+                        : 'bg-[#A8A29E]'
                     }`}
                   />
                   {status === 'idle' ? 'ready' : status}
@@ -581,7 +606,7 @@ export const LiveCharacter: React.FC = () => {
                 <button
                   onClick={handleClose}
                   aria-label="Close Live Character"
-                  className="p-1.5 rounded-xl text-[#8E8780] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-xl text-[#D6D3D1] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -589,106 +614,195 @@ export const LiveCharacter: React.FC = () => {
             </div>
 
             {/* Character Stage */}
-            <div className="relative z-10 px-4 pt-5 pb-4 flex flex-col items-center text-center">
-              <div className="relative flex items-center justify-center mb-3.5">
-                {/* Outer Concentric Pulse Ring */}
-                <motion.div
-                  animate={{
-                    scale:
+            <div className="relative z-10 px-4 pt-6 pb-4 flex flex-col items-center text-center">
+              <div className="relative flex items-center justify-center mb-4">
+                {/* Expanding Sonar Ripple when Listening or Speaking */}
+                {isActive && (
+                  <motion.div
+                    key={status}
+                    animate={{
+                      scale: [1, status === 'speaking' ? 1.42 : 1.32],
+                      opacity: [0.55, 0],
+                    }}
+                    transition={{
+                      duration: status === 'speaking' ? 1.1 : 1.8,
+                      repeat: Infinity,
+                      ease: 'easeOut',
+                    }}
+                    className={`absolute -inset-2 rounded-[30px] border-2 pointer-events-none ${
                       status === 'speaking'
-                        ? 1.06 + audioLevel * 0.28
+                        ? 'border-copper/60'
                         : status === 'listening'
-                        ? [1.02, 1.12, 1.02]
-                        : 1,
-                    opacity: isActive ? 0.35 + audioLevel * 0.45 : 0.12,
-                  }}
-                  transition={{
-                    duration: status === 'listening' ? 2 : 0.08,
-                    repeat: status === 'listening' ? Infinity : 0,
-                  }}
-                  className={`absolute -inset-3 rounded-[28px] border ${
-                    status === 'speaking'
-                      ? 'border-copper/50 bg-copper/10'
-                      : status === 'listening'
-                      ? 'border-emerald-400/40 bg-emerald-500/10'
-                      : 'border-white/10'
-                  }`}
-                />
+                        ? 'border-emerald-400/50'
+                        : 'border-amber-300/40'
+                    }`}
+                  />
+                )}
 
-                {/* Inner Glow */}
+                {/* Secondary Delayed Sonar Ripple */}
+                {status === 'speaking' && (
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.48],
+                      opacity: [0.4, 0],
+                    }}
+                    transition={{
+                      duration: 1.1,
+                      repeat: Infinity,
+                      delay: 0.55,
+                      ease: 'easeOut',
+                    }}
+                    className="absolute -inset-2 rounded-[30px] border border-copper/40 pointer-events-none"
+                  />
+                )}
+
+                {/* Rotating Orbital Energy Halo when Active */}
+                {isActive && (
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{
+                      duration: status === 'speaking' ? 3 : status === 'connecting' ? 1.4 : 6,
+                      repeat: Infinity,
+                      ease: 'linear',
+                    }}
+                    className={`absolute -inset-2 rounded-[28px] opacity-75 blur-[2px] pointer-events-none ${
+                      status === 'speaking'
+                        ? 'bg-[conic-gradient(from_0deg,transparent_0deg,#C47D5A_90deg,#F3B99D_180deg,transparent_270deg)]'
+                        : status === 'listening'
+                        ? 'bg-[conic-gradient(from_0deg,transparent_0deg,#34D399_120deg,transparent_240deg)]'
+                        : 'bg-[conic-gradient(from_0deg,transparent_0deg,#FCD34D_100deg,transparent_220deg)]'
+                    }`}
+                  />
+                )}
+
+                {/* Voice-Reactive Ambient Glow */}
                 <motion.div
                   animate={{
-                    scale: status === 'speaking' ? 1 + audioLevel * 0.18 : 1,
-                    opacity: isActive ? 0.5 + audioLevel * 0.5 : 0.2,
+                    scale: status === 'speaking' ? 1 + audioLevel * 0.22 : 1,
+                    opacity: isActive ? 0.45 + audioLevel * 0.5 : 0.15,
                   }}
                   transition={{ duration: 0.08 }}
-                  className={`absolute -inset-1 rounded-3xl blur-md ${
-                    status === 'speaking' ? 'bg-copper/45' : 'bg-emerald-500/30'
+                  className={`absolute -inset-1 rounded-3xl blur-lg pointer-events-none ${
+                    status === 'speaking'
+                      ? 'bg-copper/55'
+                      : status === 'listening'
+                      ? 'bg-emerald-500/35'
+                      : 'bg-copper/15'
                   }`}
                 />
 
                 {/* Compact Animated Character Frame (104x104) */}
-                <div
-                  className={`relative w-[104px] h-[104px] rounded-3xl p-[2px] shadow-2xl transition-colors duration-300 ${
+                <motion.div
+                  animate={{
+                    scale: status === 'speaking' ? 1 + audioLevel * 0.045 : 1,
+                  }}
+                  transition={{ duration: 0.08 }}
+                  className={`relative w-[104px] h-[104px] rounded-3xl p-[2.5px] shadow-2xl transition-colors duration-300 ${
                     status === 'speaking'
-                      ? 'bg-gradient-to-tr from-copper via-[#F2B597] to-copper'
+                      ? 'bg-gradient-to-tr from-copper via-[#F3B99D] to-copper'
                       : status === 'listening'
-                      ? 'bg-gradient-to-tr from-emerald-500/80 via-teal-300/70 to-emerald-500/80'
+                      ? 'bg-gradient-to-tr from-emerald-500/90 via-teal-300/80 to-emerald-500/90'
+                      : status === 'connecting'
+                      ? 'bg-gradient-to-tr from-amber-400/70 via-copper/50 to-amber-400/70'
                       : 'bg-gradient-to-tr from-white/20 via-white/5 to-copper/30'
                   }`}
                 >
-                  <div className="w-full h-full rounded-[22px] overflow-hidden bg-[#1B1714]">
+                  <div className="w-full h-full rounded-[21px] overflow-hidden bg-[#1B1714]">
                     <img
                       src={avatarSrc}
                       alt="Animated Sonu Thomas Character"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                </div>
+                </motion.div>
               </div>
 
-              {/* Reactive 12-Bar Audio Equalizer */}
-              <div className="flex items-center justify-center gap-1 h-5 mb-3" aria-hidden="true">
+              {/* Symmetrical 14-Bar Studio Audio Equalizer */}
+              <div className="flex items-center justify-center gap-[3px] h-6 mb-3" aria-hidden="true">
                 {eqBars.map((weight, idx) => {
-                  const barHeight =
+                  const dynamicHeight =
                     status === 'speaking'
-                      ? Math.max(4, Math.round(4 + audioLevel * 16 * weight))
-                      : status === 'listening'
-                      ? 6
-                      : 3;
+                      ? Math.max(4, Math.round(4 + audioLevel * 20 * weight))
+                      : 4;
                   return (
                     <motion.span
                       key={idx}
                       animate={{
                         height:
                           status === 'listening'
-                            ? [4, 10 * weight + 3, 4]
-                            : barHeight,
+                            ? [4, 13 * weight + 3, 4]
+                            : status === 'connecting'
+                            ? [3, 9 * weight + 2, 3]
+                            : dynamicHeight,
                       }}
                       transition={{
-                        duration: status === 'listening' ? 0.9 + (idx % 3) * 0.2 : 0.08,
-                        repeat: status === 'listening' ? Infinity : 0,
-                        delay: status === 'listening' ? idx * 0.06 : 0,
+                        duration:
+                          status === 'listening'
+                            ? 1.05
+                            : status === 'connecting'
+                            ? 0.75
+                            : 0.07,
+                        repeat: status === 'listening' || status === 'connecting' ? Infinity : 0,
+                        delay:
+                          status === 'listening' || status === 'connecting'
+                            ? idx * 0.055
+                            : 0,
+                        ease: 'easeInOut',
                       }}
-                      className={`w-1 rounded-full transition-colors ${
+                      className={`w-[3px] rounded-full transition-colors ${
                         status === 'speaking'
-                          ? 'bg-gradient-to-t from-copper to-[#F3B99D]'
+                          ? 'bg-gradient-to-t from-copper via-[#E89B76] to-[#FAD2BE]'
                           : status === 'listening'
-                          ? 'bg-emerald-400/80'
+                          ? 'bg-gradient-to-t from-emerald-500 to-teal-300'
+                          : status === 'connecting'
+                          ? 'bg-amber-300/80'
                           : 'bg-white/15'
                       }`}
-                      style={{ height: barHeight }}
                     />
                   );
                 })}
               </div>
 
               {/* Glass Caption Box */}
-              <div className="w-full rounded-2xl bg-white/[0.03] border border-white/[0.07] px-3 py-2.5 min-h-[52px] max-h-[68px] overflow-y-auto flex items-center justify-center">
-                <p className="text-[11.5px] leading-relaxed text-[#E5E0DA] font-normal">
+              <div className="w-full rounded-2xl bg-[#1E1A17]/90 border border-white/10 px-3 py-2.5 min-h-[52px] max-h-[68px] overflow-y-auto flex items-center justify-center">
+                <p className="text-[11.5px] leading-relaxed text-[#FAF7F2] font-normal">
                   {caption}
                 </p>
               </div>
+
+              {/* Compact Voice Selector (when idle) */}
+              {!isActive && (
+                <div className="w-full mt-3">
+                  <div className="flex items-center justify-between px-1 mb-1.5">
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-[#A8A29E]">
+                      Voice Profile
+                    </span>
+                    <span className="text-[9px] font-mono text-copper">
+                      {selectedVoice}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {LIVE_VOICES.map((v) => {
+                      const active = selectedVoice === v.id;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => setSelectedVoice(v.id)}
+                          className={`px-2 py-1.5 rounded-xl text-[10px] font-medium border transition-all cursor-pointer flex flex-col items-center leading-tight ${
+                            active
+                              ? 'bg-copper/20 text-[#FAF7F2] border-copper/50 shadow-2xs'
+                              : 'bg-white/[0.03] text-[#A8A29E] border-white/10 hover:bg-white/[0.07] hover:text-[#FAF7F2]'
+                          }`}
+                        >
+                          <span>{v.label}</span>
+                          <span className="text-[8px] font-mono opacity-75">{v.tone}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               {/* Action Controls */}
               <div className="flex items-center gap-2 mt-3.5 w-full">
